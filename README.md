@@ -1,11 +1,11 @@
-<!-- mirror:start — this top section is specific to the mirror. Everything after mirror:end is the upstream README from cursor/plugins/pstack, unchanged. To sync with upstream, follow MIRROR.md. -->
+<!-- mirror:start — this top section is specific to the mirror. The section after mirror:end is adapted from cursor/plugins/pstack. To sync with upstream, follow MIRROR.md. -->
 <h1 align="center">pstack — standalone mirror</h1>
 
 <p align="center">
-  <a href="https://github.com/cursor/plugins/tree/main/pstack">
+  <a href="#install">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="mirror-assets/header-dark.svg">
-      <img src="mirror-assets/header-light.svg" width="100%" alt="cursor/plugins/pstack is kept in sync with this mirror, backnotprop/pstack. npx skills add backnotprop/pstack installs it into Claude Code, Codex, Pi, Cursor, OpenCode, Antigravity, and other agents.">
+      <img src="mirror-assets/header-light.svg" width="100%" alt="Install skills from your local punxch/pstack checkout into Claude Code, Codex, Pi, Cursor, OpenCode, Antigravity, and other agents.">
     </picture>
   </a>
 </p>
@@ -31,15 +31,17 @@
 
 ## Install
 
-pstack is a folder of plain [Agent Skills](https://agentskills.io) (`skills/<name>/SKILL.md`). You don't need [Cursor](https://github.com/cursor/plugins/tree/main/pstack). The [`skills` CLI](https://skills.sh) installs them into Claude Code, Codex, Pi, Cursor, OpenCode, Antigravity, and other agents:
+pstack is a folder of plain [Agent Skills](https://agentskills.io) (`skills/<name>/SKILL.md`). You don't need [Cursor](https://github.com/cursor/plugins/tree/main/pstack). The [`skills` CLI](https://skills.sh) installs them into Claude Code, Codex, Pi, Cursor, OpenCode, Antigravity, and other agents.
+
+From the project where you want to use the skills, run the following command. Replace the example path with the `skills/` directory of your local `punxch/pstack` checkout containing `pstack-tdd` and `pstack-teach`.
 
 ```bash
-npx skills add backnotprop/pstack
+npx skills add /absolute/path/to/pstack/skills
 ```
 
 The CLI shows every skill in a list you can search. Select the skills you want, then select your agents.
 
-In Antigravity, you can also install pstack as a plugin. Then you type skills as `/pstack:<name>`:
+In Antigravity, you can also install the upstream mirror as a plugin. Its commands use `/pstack:<name>`, including `/pstack:tdd` and `/pstack:teach`.
 
 ```bash
 agy plugin install https://github.com/backnotprop/pstack
@@ -49,17 +51,17 @@ The [Antigravity adapter](./docs/harness/antigravity.md) maps pstack's Cursor na
 
 ## Skills
 
-Cursor's original README is [further down this page](#pstack).
+The guide adapted from Cursor's README is [further down this page](#pstack).
 
 These skills don't call other pstack skills, so each one works alone:
 
-`unslop`, `bro`, `how`, `why`, `tdd`, `typescript-best-practices`, `arena`, `swarm`, `interrogate`, `reflect`, `show-me-your-work`, `figure-it-out`, `automate-me`, `correct`, `benchmark-checklist`, `in-your-own-words`, `sharpen`, `reframe`, `statechart`
+`unslop`, `bro`, `how`, `why`, `pstack-tdd`, `typescript-best-practices`, `arena`, `swarm`, `interrogate`, `reflect`, `show-me-your-work`, `figure-it-out`, `automate-me`, `correct`, `benchmark-checklist`, `in-your-own-words`, `sharpen`, `reframe`, `statechart`
 
 Some skills call other skills. Install these together:
 
 | Skill | Also install |
 |---|---|
-| `teach` | `how`, `why` |
+| `pstack-teach` | `how`, `why` |
 | `technical-writing` | `unslop` |
 | `architect` | `arena` |
 | `blast-radius` | `arena`, `how`, `why`, `unslop` |
@@ -103,7 +105,9 @@ there's a growing sense that ai writes too much slop code. i agree. i don't want
 
 fork it. improve it. make it yours. PRs are welcome! 
 
-## install
+## Install the upstream marketplace plugin
+
+For the `/pstack-tdd` and `/pstack-teach` examples in this guide, follow the [fork installation instructions](#install). The upstream marketplace plugin calls these skills `tdd` and `teach`. To install that plugin in Cursor:
 
 ```bash
 /add-plugin pstack
@@ -199,7 +203,7 @@ to keep [`/poteto-mode`](./skills/poteto-mode/SKILL.md) on across turns, pick it
 
 ## skills
 
-[`/poteto-mode`](./skills/poteto-mode/SKILL.md) runs most of these for you when a step needs them (`why`, `architect`, `arena`, `swarm`, `interrogate`, `unslop`, `no-comments`, `technical-writing`, `tdd`, and the principles). the table below is for when you want one directly:
+[`/poteto-mode`](./skills/poteto-mode/SKILL.md) runs most of these for you when a step needs them (`why`, `architect`, `arena`, `swarm`, `interrogate`, `unslop`, `no-comments`, `technical-writing`, `pstack-tdd`, and the principles). the table below is for when you want one directly:
 
 ```
 /how do we cancel runs? do we have an n+1 when we look up every run to cancel?
@@ -235,8 +239,8 @@ to keep [`/poteto-mode`](./skills/poteto-mode/SKILL.md) on across turns, pick it
 | [`/reflect`](./skills/reflect/SKILL.md) | a long task landed and you want the recipe captured as a skill edit. |
 | [`/correct`](./skills/correct/SKILL.md) | you keep correcting agents for the same mistakes. mines history for mistake classes, fixes each at the highest level that works (architecture, then types, lint, and ci, then tests, with docs last), and keeps a table pairing each rule with what enforces it. |
 | [`/no-prose`](./skills/no-prose/SKILL.md) | you want to cut agent-facing markdown bloat. inventories docs, rules, and skills, replaces enforceable claims with code, types, lints, or tests, deletes dead prose, and drops surviving text that fails blinded ablation. |
-| [`/teach`](./skills/teach/SKILL.md) | you want to actually understand a change or subsystem, not just have it summarized. runs how + why and weaves one plain explanation, built up diagram by diagram. |
-| [`/tdd`](./skills/tdd/SKILL.md) | you're fixing a bug and there's a cheap local test path. write the failing test first, then the fix. |
+| [`/pstack-teach`](./skills/pstack-teach/SKILL.md) | you want to actually understand a change or subsystem, not just have it summarized. runs how + why and weaves one plain explanation, built up diagram by diagram. |
+| [`/pstack-tdd`](./skills/pstack-tdd/SKILL.md) | you're fixing a bug and there's a cheap local test path. write the failing test first, then the fix. |
 | [`/benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | you ran a benchmark or measured a speedup or regression. vets the number (limiter, tuning, errors, repeat runs, end-to-end relevance) before you report or act on it. |
 | [`/no-comments`](./skills/no-comments/SKILL.md) | strip comments before review; spawns Comment Sicko, fixes accepted findings, offers encodings for claimed constraints. |
 | [`/typescript-best-practices`](./skills/typescript-best-practices/SKILL.md) | you're reading or editing typescript. grounds the type-system-discipline principle in syntax. |
@@ -290,7 +294,7 @@ arena:             /arena take my prompt to the arena verbatim. i want to compar
 swarm:             /swarm check every package under packages/ against its check.sh. one worker per
                    package. one report.
 interrogate:       /interrogate review this pr.
-tdd:               /tdd implement
+pstack-tdd:        /pstack-tdd implement
 unslop:            can we unslop and tighten the new changes?
 reflect:           /reflect that took too long. capture what we learned so the next run doesn't
                    repeat it.

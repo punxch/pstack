@@ -1,18 +1,20 @@
 # Set up pstack
 
-In this page you install the plugin, pick which models pstack uses, and run your first task. Setup is one command plus a short conversation.
+## Install the skills
 
-## Install the plugin
+Follow the [installation instructions for this fork](../../README.md#install) from the project where you plan to use pstack. Select your agent and the skills needed for this guide, including `setup-pstack` and `poteto-mode` with its dependencies.
 
-In a Cursor chat, run:
+The examples use Cursor’s `/name` syntax for skills. In Pi, start the message with `/skill:name` followed by your request. In Codex, use `$name`. For the two skills renamed in this fork, enter the command for your agent.
 
-```text
-/add-plugin pstack
-```
+| Agent | Test a bug fix | Explain a change |
+|---|---|---|
+| Cursor | `/pstack-tdd` | `/pstack-teach` |
+| Pi | `/skill:pstack-tdd` | `/skill:pstack-teach` |
+| Codex | `$pstack-tdd` | `$pstack-teach` |
 
-Cursor confirms the plugin is installed.
+Pi expands one skill command per message. To use both skills in the [tutorial example](./04-design.md#write-the-readme-first-for-shared-code), send `/skill:poteto-mode Write a tutorial for the new config package.` After Pi replies, send `/skill:pstack-teach Explain why this package is better than the current one.`
 
-In Claude Code, run `/plugin marketplace add cursor/plugins`, then `/plugin install pstack@cursor-plugins`. Claude Code prefixes plugin commands, so each command in this guide takes a `pstack:` prefix there, such as `/pstack:setup-pstack`, which writes its model rule to `~/.claude/rules/pstack-models.md`. The [Claude Code adapter](../harness/claude-code.md) covers the other differences.
+If you use the [upstream marketplace plugin](../../README.md#install-the-upstream-marketplace-plugin), its corresponding commands are `/tdd` and `/teach`. In Claude Code the marketplace plugin adds a `pstack:` prefix, as in `/pstack:tdd` and `/pstack:setup-pstack`. The [Claude Code adapter](../harness/claude-code.md) covers the other differences.
 
 ## Pick your models
 
@@ -22,7 +24,13 @@ Run:
 /setup-pstack
 ```
 
-[`/setup-pstack`](../../skills/setup-pstack/SKILL.md) detects the models you have access to, asks for a reasoning budget, shows you each role (code delegates, judgment, the review panels), and asks what you want. Answer the questions. It writes `~/.cursor/rules/pstack-models.mdc`, a small rule every pstack skill reads.
+[`/setup-pstack`](../../skills/setup-pstack/SKILL.md) detects the models you have access to, asks for a reasoning budget, shows you each role (code delegates, judgment, the review panels), and asks what you want. It saves your choices in the file for your agent.
+
+| Agent | Model settings file |
+|---|---|
+| Cursor | `~/.cursor/rules/pstack-models.mdc` |
+| Claude Code | `~/.claude/rules/pstack-models.md` |
+| All other agents, including Codex, Pi, and OpenCode | `~/.agents/pstack-models.md` |
 
 The defaults are the same as the `large` budget. Code, prose, and judgment run on Opus 5.5 at `xhigh` reasoning, and the review panels and swarm workers run at `high`. No role runs above `xhigh`. Outside a review panel, Fable 5.2 runs only when you name it for a task or after two Opus 5.5 runs of the same brief fail their check. `medium` lowers each role one level and `small` lowers it two, and both spend fewer tokens.
 

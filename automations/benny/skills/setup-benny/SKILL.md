@@ -45,10 +45,12 @@ Merge this entry into the existing JSON or JSONC:
 
 Preserve every unrelated top-level setting and every other plugin entry. If `plugins.pstack` already exists, change only its `enabled` value. Preserve comments and valid JSONC syntax when the file uses JSONC. Validate the file after editing it.
 
+The marketplace plugin supplies the shared skills below except `pstack-tdd`. Install that skill from this fork. Copy the complete `skills/pstack-tdd/` directory from the pstack checkout into `<target-repository>/.cursor/skills/pstack-tdd/`, preserving local edits as in the pack refresh above. Use real files so a fresh automation checkout can read them. If setup starts from an already-copied pack, reuse the existing project copy when present or ask for the fork checkout that contains the skill.
+
 Reload the target project or start a fresh agent rooted there. Verify that these shared pstack skills resolve from project scope:
 
 - `why`
-- `tdd`
+- `pstack-tdd`
 - `unslop`
 - `principle-separate-before-serializing-shared-state`
 - `principle-minimize-reader-load`
@@ -57,13 +59,13 @@ Reload the target project or start a fresh agent rooted there. Verify that these
 - `principle-fix-root-causes`
 - `principle-prove-it-works`
 
-Do not count a skill loaded from the current session or a user-scoped plugin. The check must show that a fresh agent in the target repository receives pstack through project settings.
+Do not count a skill loaded from the current session or a user-scoped plugin. The check must show that a fresh agent in the target repository resolves `pstack-tdd` from the project copy and the other shared skills from the project-enabled plugin.
 
 If project-scoped plugin installation is unavailable or any shared dependency does not resolve, stop and explain the failure.
 
 The Benny files are read directly from `.cursor/automations/benny/`. Do not add that directory to a plugin manifest or expect its `SKILL.md` files to appear in the slash-skill list.
 
-Tell the user that `.cursor/settings.json`, `.cursor/automations/benny/`, and any referenced secret-free configuration must be committed before either automation is enabled. Do not commit them unless the user asks.
+Tell the user that `.cursor/settings.json`, `.cursor/skills/pstack-tdd/`, `.cursor/automations/benny/`, and any referenced secret-free configuration must be committed before either automation is enabled. Do not commit them unless the user asks.
 
 Once this check passes, live automation prompts may read the committed operational files by their stable repository-relative paths. They must not embed a plugin cache path or copy the file contents.
 
@@ -250,7 +252,7 @@ Do not enable either automation until the thread-safety test passes after the ed
 
 Use a test channel or a harmless test report.
 
-Before testing, confirm that the target repository's `.cursor/settings.json`, `.cursor/automations/benny/`, and every referenced secret-free configuration file are committed on the branch used by the automation checkout. Confirm that both live prompts point at their exact committed operational files. If any check fails, stop. Tell the user that the automation cannot be enabled yet.
+Before testing, confirm that the target repository's `.cursor/settings.json`, `.cursor/skills/pstack-tdd/`, `.cursor/automations/benny/`, and every referenced secret-free configuration file are committed on the branch used by the automation checkout. Confirm that both live prompts point at their exact committed operational files. If any check fails, stop. Tell the user that the automation cannot be enabled yet.
 
 Verify:
 
