@@ -22,7 +22,16 @@ The design isn't sacred once code starts. If the same workaround keeps coming ba
 /arena take my prompt to the arena verbatim. i want to compare their proposals with yours.
 ```
 
-[`/arena`](../../skills/arena/SKILL.md) is the general tool underneath. N subagents attempt the same design or code brief in parallel, each writing to its own worktree or directory. A read-only judge from a different model vendor scores every candidate against a rubric. When no model from another vendor can run, the coordinator skips the judge and picks the base itself. The coordinator reads each candidate end to end, picks a base, grafts in the best ideas from the losers, and verifies the result.
+[`/arena`](../../skills/arena/SKILL.md) is the general tool underneath. N subagents attempt the same design or code brief in parallel, each writing to its own worktree or directory. The coordinator records its scores before launching any judges. Each judge independently scores the same anonymous outputs against the same rubric, works read-only and cites evidence for each score. The coordinator checks disagreements against the artifacts, chooses a base, merges the strongest ideas and verifies the result.
+
+Arena uses **one judge** by default. It uses **two independent judges** for tasks you mark as major, consequential architecture decisions, complex cross-module refactors and changes to core business rules. You can override the count in either direction.
+
+```text
+/arena compare these naming conventions with two judges.
+/arena review this cross-module refactor with one judge.
+```
+
+The `arena cross-judge pool` in [`/setup-pstack`](../../skills/setup-pstack/SKILL.md) lists the options. Arena prefers another vendor, then a different model from the coordinator's vendor, then the coordinator's model in a fresh context. Pool order breaks ties. With GPT-6.3 Astra as coordinator and a pool of GPT-6.3 Astra and GPT-6.2 Sol, Sol judges an ordinary task. Both judge a major task. If only one model can judge, Arena keeps its review. If none can, the coordinator scores alone and reports why.
 
 ```mermaid
 flowchart LR
@@ -30,10 +39,11 @@ flowchart LR
     B --> C[Candidate 1]
     B --> D[Candidate 2]
     B --> E[Candidate N]
-    C --> F[Cross-judge]
+    C --> F[Coordinator records scores]
     D --> F
     E --> F
-    F --> G[Pick a base]
+    F --> J[Available judges score independently]
+    J --> G[Pick a base]
     G --> H[Graft the best parts]
     H --> I[Verify]
 ```

@@ -67,13 +67,14 @@ Some skills call other skills. Install these together:
 
 | Skill | Also install |
 |---|---|
+| `setup-pstack` | `arena` |
 | `pstack-teach` | `how`, `why` |
 | `technical-writing` | `unslop` |
 | `architect` | `arena` |
 | `blast-radius` | `arena`, `how`, `why`, `unslop` |
 | `create-verification-skill` | `maintain-verification-skill` |
 | `create-formal-verification-skill` | `maintain-formal-verification-skill`, `statechart` |
-| `no-prose` | `poteto-mode`, `principle-encode-lessons-in-structure` |
+| `no-prose` | `poteto-mode`, `arena`, `principle-encode-lessons-in-structure` |
 | `ketchup` | `bro` |
 | `ketchup-video` | `ketchup`, `bro` |
 | `poteto-mode` | all `principle-*` skills and most of the other skills |
@@ -236,7 +237,7 @@ to keep [`/poteto-mode`](./skills/poteto-mode/SKILL.md) on across turns, pick it
 | [`/ketchup-video`](./skills/ketchup-video/SKILL.md) | you want the `/ketchup` catch-up as a short subtitled video of slides, with the calls waiting on you as text under it. |
 | [`/blast-radius`](./skills/blast-radius/SKILL.md) | you have a small-looking change and want to know what else it could break, with the one fact it's safe because of proven by running code, not asserted. |
 | [`/architect`](./skills/architect/SKILL.md) | you're about to write code that crosses a function boundary and want the caller's usage, types, and module shape settled first. |
-| [`/arena`](./skills/arena/SKILL.md) | you want N parallel attempts at the same thing, then to grab the best parts of each. |
+| [`/arena`](./skills/arena/SKILL.md) | you want parallel attempts at the same brief and a synthesis of the best parts. [one judge by default, two for major tasks](./docs/guide/04-design.md#fan-out-attempts-with-arena). single-vendor pools work too. |
 | [`/swarm`](./skills/swarm/SKILL.md) | you want N parallel workers across different slices or races, then one aggregated report. |
 | [`/interrogate`](./skills/interrogate/SKILL.md) | you have a diff and want different models to try to break it, keeping only findings a run proves. |
 | [`/automate-me`](./skills/automate-me/SKILL.md) | you want your own `-mode` skill, drafted from how you've actually worked. |

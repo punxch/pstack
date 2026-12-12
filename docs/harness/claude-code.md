@@ -38,6 +38,8 @@ pstack skills use Cursor names. In Claude Code, read this file once per session,
 | The `pstack-models.mdc` rule, `~/.cursor/rules/pstack-models.mdc` | `~/.claude/rules/pstack-models.md`. Claude Code loads it into every new session, so its role lines are already in context. If they are not, read the file. If the file or the role's line is missing, use the skill's default slug. |
 | A role value `<model> <effort>`, such as `opus high` | `model: "opus"` and `effort: "high"`. |
 
+For [Arena judges](../../skills/arena/SKILL.md#phase-c-cross-judge), map the pool to Claude Code model names before ranking. Treat a fallback that omits `model` as `inherit-parent` and exclude it. For example, the default Opus and Gemini pool yields one eligible judge, `opus high`. Two effort levels for Opus still count as one model.
+
 ## setup-pstack
 
 Claude Code loads every `.md` file in `~/.claude/rules/` into each new session, so `setup-pstack` writes its rule there. Follow its steps with these changes:

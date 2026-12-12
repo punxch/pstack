@@ -50,14 +50,18 @@ Antigravity has a built-in `/swarm` command. Plugin installs avoid that collisio
 | Fast or lightweight sweeps, such as transcript slicing | `Model: "flash"` or `Model: "flash_lite"`. |
 | The `pstack-models.mdc` rule, `~/.cursor/rules/pstack-models.mdc` | `~/.agents/pstack-models.md`. Read it at task start if it exists. Map each listed model to an Antigravity tier with the rows above. |
 
-For review panels (`arena` and `interrogate`), `invoke_subagent` picks tiers rather than specific vendor slugs. Panel runs give independent perspectives, but they do not guarantee distinct model vendors or a cross-vendor judge. State that limitation and skip vendor-dependent cross-judging unless distinct models ran. Run `agy models` to list exact account model slugs. In headless CLI runs, pass a slug with `agy -p --model <slug> --effort <level>`. An explicit `/swarm` session supports per-worker `model` pinning through the `swarm` tool. Call `swarm` only when the user invoked `/swarm` or a swarm is active.
+For review panels (`arena` and `interrogate`), `invoke_subagent` selects tiers. State that distinct tiers cannot guarantee distinct models or vendors.
+
+For Arena judges, follow [Arena](../../skills/arena/SKILL.md) Phases A and C. In a pool with explicit tiers, ignore `auto` and `inherit-parent` aliases. Select distinct eligible tiers in pool order. If only one tier qualifies, run one judge and disclose any shortfall. A tier alone cannot satisfy a caller's cross-vendor requirement.
+
+Run `agy models` to list exact account model slugs. In headless CLI runs, pass a slug with `agy -p --model <slug> --effort <level>`. An explicit `/swarm` session supports per-worker `model` pinning through the `swarm` tool. Call `swarm` only when the user invoked `/swarm` or a swarm is active.
 
 ## setup-pstack
 
 `invoke_subagent` selects a tier (`inherit`, `flash_lite`, `flash`, or `pro`), not an `agy models` slug. Follow `setup-pstack` with these changes:
 
 - Detect. The detected values for `invoke_subagent` are the four tiers (`inherit`, `flash_lite`, `flash`, `pro`), plus `inherit-parent` and `auto`. Never write Cursor slugs or `agy models` slugs into the settings file.
-- Defaults. Leave roles as `inherit-parent` so subagents inherit the session model, or map roles to tiers when the user wants tier overrides. Never claim that `~/.agents/pstack-models.md` pins specific vendors on `invoke_subagent`.
+- Defaults. Use `arena cross-judge pool: inherit` for a missing pool or one containing only legacy `inherit-parent` or `auto` entries. Apply this when reading an old rule and save the tier on the next setup. Preserve explicit tiers. Other roles default to `inherit-parent` unless the user chooses a tier.
 - Write. Write `~/.agents/pstack-models.md` with no frontmatter, then the comment lines, the `# defaults: 3` line, the `# budget` line, and one line per role from step 5. Overwrite the whole file.
 
 ## Paths
