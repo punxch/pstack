@@ -33,7 +33,13 @@
 
 pstack is a folder of plain [Agent Skills](https://agentskills.io) (`skills/<name>/SKILL.md`). You don't need [Cursor](https://github.com/cursor/plugins/tree/main/pstack). The [`skills` CLI](https://skills.sh) installs them into Claude Code, Codex, Pi, Cursor, OpenCode, Antigravity, and other agents.
 
-From the project where you want to use the skills, run the following command. Replace the example path with the `skills/` directory of your local `punxch/pstack` checkout containing `pstack-tdd` and `pstack-teach`.
+For `pstack-tdd` and `pstack-teach`, use the `dev` branch of `punxch/pstack`. The default branch, `main`, uses `tdd` and `teach`. To get a fresh checkout of `dev`, run this command.
+
+```bash
+git clone --branch dev https://github.com/punxch/pstack.git
+```
+
+From the project where you want to use the skills, run the following command. Replace the example path with the absolute path to the `skills/` directory in your `dev` checkout.
 
 ```bash
 npx skills add /absolute/path/to/pstack/skills

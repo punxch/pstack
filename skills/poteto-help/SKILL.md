@@ -12,7 +12,7 @@ A message that asks for work, such as "use pstack to fix this bug", is not a hel
 
 This file maps questions to the skills and guide pages that hold the answers. Read the source before quoting it. Link to the file in the user's fork checkout or installed skills when available.
 
-For a skills-only install that omits the README or guide, open and share the full GitHub link for the referenced file. For example, the [setup guide on main](https://github.com/punxch/pstack/blob/main/docs/guide/01-setup.md) corresponds to `../../docs/guide/01-setup.md` below. Keep the repository path and any heading fragment. Use the install's published commit or tag in place of `main` when known. Otherwise, identify the linked page as the guide on `main` and use the installed skills for version-specific commands.
+If a skills-only install omits the README or guide, open and share the file's full GitHub link. Use the install's published commit or tag when known. Otherwise, default to this fork's `dev` branch, as in the [setup guide on dev](https://github.com/punxch/pstack/blob/dev/docs/guide/01-setup.md). Use `main` only for installs from that branch. Keep the repository path and any heading fragment, and check version-specific commands against the installed skills.
 
 ## Find out what they need
 
@@ -37,7 +37,7 @@ When the model rule is missing and it matters, ask whether the user wants to pic
 
 ## Get set up
 
-1. From the target project, run `npx skills add /absolute/path/to/pstack/skills`, substituting the path to the `skills/` directory in the fork checkout. Pick the skills and the agent that will run them.
+1. Check out the `dev` branch of `punxch/pstack` for `pstack-tdd` and `pstack-teach`. From the target project, run `npx skills add /absolute/path/to/pstack/skills`, substituting the path to the `skills/` directory in that checkout. Pick the skills and the agent that will run them.
 2. Run [`/setup-pstack`](../setup-pstack/SKILL.md). It asks for a reasoning budget, maps a model to each role, and writes a rule. The rule applies to new chats. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
 3. Start a real task with `/poteto-mode`, a goal, and a check that can pass or fail.
 

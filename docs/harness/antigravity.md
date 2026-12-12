@@ -2,10 +2,12 @@
 
 pstack skills use Cursor names. This reference covers Google Antigravity across Antigravity CLI (`agy`), Antigravity App, and Antigravity IDE. Read this file once per session, then map each Cursor name in a skill with the tables below. `<pstack>` means the folder that holds `skills/` and `docs/`. If a Cursor field has no row, drop it and say so. Never pass a field or value the tool schema rejects.
 
-Install pstack as a plugin or as standalone skills:
+## Install
 
-- Plugin install. Run `agy plugin install https://github.com/backnotprop/pstack`, or place the repo in `.agents/plugins/` for a workspace or `~/.gemini/config/plugins/` for a global install. Antigravity loads the root `plugin.json` directly. It registers the bundled skills and the `comment-sicko` agent, and skips `agents/poteto-agent.md` because its Cursor model slug is not a valid Antigravity tier. Type plugin skills as `/pstack:<name>`.
-- Standalone skill install. Run `npx skills add backnotprop/pstack` to install skills into `.agents/skills/` or `~/.gemini/config/skills/`. Type standalone skills as `/<name>`. Antigravity has a built-in `/swarm` command. Plugin installs avoid that collision with `/pstack:swarm`. On a standalone install, read `<pstack>/skills/swarm/SKILL.md` directly if the built-in `/swarm` takes precedence.
+- **Standalone skills from this fork.** Follow the [local installation steps](../../README.md#install) for the `dev` branch of `punxch/pstack`. Select Antigravity and install into `.agents/skills/` or `~/.gemini/config/skills/`. Type standalone skills as `/<name>`, including `/pstack-tdd` and `/pstack-teach`.
+- **Upstream plugin.** Run `agy plugin install https://github.com/backnotprop/pstack`, or place that upstream checkout in `.agents/plugins/` for a workspace or `~/.gemini/config/plugins/` for a global install. Type plugin skills as `/pstack:<name>`, including `/pstack:tdd` and `/pstack:teach`. Antigravity loads the root `plugin.json` directly. It registers the bundled skills and the `comment-sicko` agent, and skips `agents/poteto-agent.md` because its Cursor model slug is not a valid Antigravity tier.
+
+Antigravity has a built-in `/swarm` command. Plugin installs avoid that collision with `/pstack:swarm`. On a standalone install, read `<pstack>/skills/swarm/SKILL.md` directly if the built-in `/swarm` takes precedence.
 
 ## Tools
 
