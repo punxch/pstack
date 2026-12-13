@@ -20,6 +20,21 @@ Run it again whenever your habits drift:
 
 Update mode mines only the history since the skill last changed. It keeps rules you haven't contradicted, revises the ones with new evidence, and adds sections only for new patterns.
 
+## Choose the final reviewer
+
+[`/show-me-your-work`](../../skills/show-me-your-work/SKILL.md#independent-review-of-the-trail) uses a fresh, read-only agent for the final audit. It can run on the same model as the author. By default it follows `swarm workers`, including reasoning effort.
+
+To pin a separate reviewer, choose `trail reviewer` in [setup](./01-setup.md#pick-your-models). For example, if Codex lists `gpt-6.3-astra` with `high` effort, these two lines in `~/.agents/pstack-models.md` keep that choice even if workers later change.
+
+```text
+# trail reviewer: high
+trail reviewer: gpt-6.3-astra
+```
+
+Choose `auto` or `inherit-parent` to follow the chat model. To follow workers again, delete both lines or choose “follow swarm workers” in setup. An unavailable pin leaves the review incomplete. The Attention section reports why.
+
+[Arena judges](./04-design.md) still use only `arena cross-judge pool`. A workflow that requires another vendor, such as `/no-prose`, keeps that requirement.
+
 ## Capture a session's lessons with `/reflect`
 
 Right after a task that taught you something, run:

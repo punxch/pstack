@@ -23,6 +23,8 @@ Enumerate the model slugs you can pass to a subagent in this session (Cursor `Ta
 
 The default role-to-model mapping is the rule shape shown in step 5 below. If the settings file already exists, read it and treat its `# budget` line and its role values as the current choices. Otherwise start from those defaults. A line whose role is not in step 5, such as `hardest tasks`, `architect runners`, `reflect tooling`, or `why investigators`, is from a retired role. Drop it.
 
+`trail reviewer` is an optional single-model role for [the final audit](../show-me-your-work/SKILL.md#independent-review-of-the-trail). Keep an explicit choice, even if it matches `swarm workers`. With no line, follow the final `swarm workers` choice and effort, including aliases. Ignore stale reviewer effort comments in that case. An invalid or unavailable reviewer needs a choice. Never treat it as missing.
+
 Before changing the judge pool, load its harness-specific settings.
 
 - **Codex.** For an empty or alias-only pool, skip effort validation and omit the effort comment without a fallback warning. For a pool with real entries, pair the step 5 comment with those entries in order using [Arena Phase C](../arena/SKILL.md#phase-c-cross-judge). If the comment is missing, malformed or the wrong length, rebuild the efforts from the chosen budget in step 3 and report the fallback. When the pool line is absent, use the defaults and ignore any stale comment.
@@ -46,9 +48,11 @@ Every other value is the user's choice and stays, including an old slug in any o
 - `medium — high reasoning`
 - `small — medium reasoning`
 
-**(b) Apply it.** Build the working table from the skill defaults, and on a re-run keep any role you changed by family, list, or alias (`inherit-parent`, `auto`). Families are the ones Phase A of the **arena** skill defines, so Fable is its own family. Each role has a target effort, which is its default's effort moved by the budget. `large` keeps it, `medium` lowers it one step, and `small` lowers it two steps, on the ladder `xhigh` > `high` > `medium` > `low`. No role runs above `xhigh`, and a target at the bottom of the ladder stays there. Most defaults are at `xhigh`, and each budget label names where those land. Set the effort token of every real slug in the role, panel entries included, to the role's target. The effort token is the last token, or the one before a trailing `fast`. If the result is not a detected slug, use the same family's detected slug with the highest effort at or below the target, else mark the role as needing a choice. `inherit-parent` and `auto` do not change. So `medium` turns `claude-opus-5-5-xhigh-fast` into `claude-opus-5-5-high-fast` and `claude-opus-5-5-high-fast` into `claude-opus-5-5-medium-fast`, and `small` turns them into `claude-opus-5-5-medium-fast` and `claude-opus-5-5-low-fast`. Opus 5.5 always runs its `-fast` slug, so every Opus 5.5 value ends in `-fast`. Fable 5.2 and Gemini have no fast slug, so never write one. Gemini 4 Neon slugs run from `low` to `xhigh` with no `max` or `fast` slug, so its seat runs at `gemini-4-neon-xhigh`, its top slug. A Gemini 4 Neon entry in a panel role takes its own target, `xhigh` moved by the budget, so `large` keeps `gemini-4-neon-xhigh`, `medium` writes `gemini-4-neon-high`, and `small` writes `gemini-4-neon-medium`.
+**(b) Apply it.** Build the working table from the skill defaults, and on a re-run preserve each chosen model ID, list order and alias (`inherit-parent`, `auto`) after the migrations in step 2. Each role has a target effort, which is its default's effort moved by the budget. `large` keeps it, `medium` lowers it one step, and `small` lowers it two steps, on the ladder `xhigh` > `high` > `medium` > `low`. No role runs above `xhigh`, and a target at the bottom of the ladder stays there. Most defaults are at `xhigh`, and each budget label names where those land. For harnesses that encode effort in a slug, change only its effort token to the role's target. The effort token is the last token, or the one before a trailing `fast`. If the result is unavailable, mark the role as needing a choice. Never change a model version to meet a budget. `inherit-parent` and `auto` do not change. So `medium` turns `claude-opus-5-5-xhigh-fast` into `claude-opus-5-5-high-fast` and `claude-opus-5-5-high-fast` into `claude-opus-5-5-medium-fast`, and `small` turns them into `claude-opus-5-5-medium-fast` and `claude-opus-5-5-low-fast`. Opus 5.5 always runs its `-fast` slug, so every Opus 5.5 value ends in `-fast`. Fable 5.2 and Gemini have no fast slug, so never write one. Gemini 4 Neon slugs run from `low` to `xhigh` with no `max` or `fast` slug, so its seat runs at `gemini-4-neon-xhigh`, its top slug. A Gemini 4 Neon entry in a panel role takes its own target, `xhigh` moved by the budget, so `large` keeps `gemini-4-neon-xhigh`, `medium` writes `gemini-4-neon-high`, and `small` writes `gemini-4-neon-medium`.
 
-In Codex, keep the detected model IDs intact and apply the ladder to separate `reasoning_effort` values. For each judge, prefer an explicit user choice, then a valid recorded effort if the budget is unchanged, then the selected budget's effort. Check the effort against the model's supported levels before confirming.
+In Codex, keep the detected model IDs intact and apply the ladder to separate `reasoning_effort` values. For the trail reviewer and each judge, prefer an explicit user choice, then a valid recorded effort if the budget is unchanged, then the selected budget's effort. Check the effort against the model's supported levels before confirming.
+
+For an explicit trail reviewer, the budget targets are `high` for `large`, `medium` for `medium` and `low` for `small`. On Codex read the recorded effort from `# trail reviewer:`.
 
 In Antigravity, keep the selected tiers unchanged when applying a budget. Tiers have no effort suffix.
 
@@ -56,26 +60,28 @@ In Antigravity, keep the selected tiers unchanged when applying a budget. Tiers 
 
 The `arena cross-judge pool` is an ordered list of alternatives. Preview eligible entries using the pool rules in [Arena Phase C](../arena/SKILL.md#phase-c-cross-judge). A single-vendor pool works. Recommend distinct models for dual judging and explain when aliases or duplicates reduce the available count.
 
-`swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
+Show `trail reviewer` separately from ordinary verification (`swarm workers`) and Arena judges. Offer “follow swarm workers” alongside the single-model choices. Show the effective model and effort again after a worker change. Only a user-specified race or comparison can assign separate worker models per arm.
 
 ### 4. Validate
 
-Every real slug written must be in the detected set and at `xhigh` or below. `inherit-parent` and `auto` always pass. If a chosen real slug is not available, stop and ask again.
+Reject duplicate, empty or multi-model `trail reviewer` lines. Every real slug written must be in the detected set and at `xhigh` or below. `inherit-parent` and `auto` always pass. If a chosen real slug is not available, stop and ask again.
 
 ### 5. Write the rule
 
-Write the settings file with the `# defaults: 3` line, a `# budget` line with the chosen label and the effort that label names, and one line per role, using the same labels poteto-mode uses. In Cursor, include the frontmatter below with `alwaysApply: true`. In other harnesses, write the settings file without the frontmatter (start at the first `#` line). Overwrite the whole file so re-runs stay idempotent.
+Write the settings file with the `# defaults: 3` line, a `# budget` line with the chosen label and the effort that label names, and one line per configured role, using the same labels poteto-mode uses. In Cursor, include the frontmatter below with `alwaysApply: true`. In other harnesses, write the settings file without the frontmatter (start at the first `#` line). Overwrite the whole file so re-runs stay idempotent.
+
+When following workers, omit both the `trail reviewer` line and its effort comment so future worker changes propagate. For an explicit model or alias, write the role even when it equals the worker choice. In Codex, record a pinned reviewer’s effort on a separate line, e.g. `# trail reviewer: high`. Save the worker effort in `# swarm workers:` for a pinned worker. Omit each effort comment for aliases and on other harnesses.
 
 In Codex, regenerate the comment `# arena cross-judge pool, in list order: xhigh, high` using the final pool order and the confirmed efforts. Write one effort per entry other than `auto` and `inherit-parent`, including repeats. Omit the comment if there are no real entries.
 
-Use the following rule format.
+The example shows an explicitly selected reviewer. Use the following rule format.
 
 ```
 ---
 description: pstack per-role model choices (overrides skill defaults)
 alwaysApply: true
 ---
-# pstack model configuration. One line per role. Delete a line to fall back to the skill default.
+# pstack model configuration. Delete a line to restore its default. An omitted trail reviewer follows swarm workers.
 # `inherit-parent` or `auto` runs a role on the parent model. Aliases count as runners and reviewers. For the judge pool, follow Arena Phase C.
 # defaults: 3
 # budget: large (xhigh)
@@ -87,6 +93,7 @@ judgment and prose: claude-opus-5-5-xhigh-fast
 arena runners: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-neon-xhigh
 arena cross-judge pool: claude-opus-5-5-high-fast, gemini-4-neon-xhigh
 swarm workers: claude-opus-5-5-high-fast
+trail reviewer: claude-opus-5-5-high-fast
 interrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-neon-xhigh
 ```
 

@@ -48,7 +48,7 @@ Antigravity has a built-in `/swarm` command. Plugin installs avoid that collisio
 | `auto` or `inherit-parent` | `Model: "inherit"`, or omit `Model`. |
 | Frontier code, judgment, and prose (`claude-opus-*`, `claude-fable-*`, `gemini-4-neon-xhigh`) | `Model: "inherit"` when the parent runs a frontier model, or `Model: "pro"`. |
 | Fast or lightweight sweeps, such as transcript slicing | `Model: "flash"` or `Model: "flash_lite"`. |
-| The `pstack-models.mdc` rule, `~/.cursor/rules/pstack-models.mdc` | `~/.agents/pstack-models.md`. Read it at task start if it exists. Map each listed model to an Antigravity tier with the rows above. |
+| The `pstack-models.mdc` rule, `~/.cursor/rules/pstack-models.mdc` | `~/.agents/pstack-models.md`. Read it at task start if it exists. Use explicit tiers and aliases as written. Use the mapping above for defaults only. Report an unsupported pin as unavailable. |
 
 For review panels (`arena` and `interrogate`), `invoke_subagent` selects tiers. State that distinct tiers cannot guarantee distinct models or vendors.
 
@@ -61,8 +61,8 @@ Run `agy models` to list exact account model slugs. In headless CLI runs, pass a
 `invoke_subagent` selects a tier (`inherit`, `flash_lite`, `flash`, or `pro`), not an `agy models` slug. Follow `setup-pstack` with these changes:
 
 - Detect. The detected values for `invoke_subagent` are the four tiers (`inherit`, `flash_lite`, `flash`, `pro`), plus `inherit-parent` and `auto`. Never write Cursor slugs or `agy models` slugs into the settings file.
-- Defaults. Use `arena cross-judge pool: inherit` for a missing pool or one containing only legacy `inherit-parent` or `auto` entries. Apply this when reading an old rule and save the tier on the next setup. Preserve explicit tiers. Other roles default to `inherit-parent` unless the user chooses a tier.
-- Write. Write `~/.agents/pstack-models.md` with no frontmatter, then the comment lines, the `# defaults: 3` line, the `# budget` line, and one line per role from step 5. Overwrite the whole file.
+- Defaults. Use `arena cross-judge pool: inherit` for a missing pool or one containing only legacy `inherit-parent` or `auto` entries. Apply this when reading an old rule and save the tier on the next setup. Preserve explicit tiers. A missing `trail reviewer` follows `swarm workers`. Other roles default to `inherit-parent` unless the user chooses a tier.
+- Write. Write `~/.agents/pstack-models.md` with no frontmatter, then the comment lines, the `# defaults: 3` line, the `# budget` line, and one line per configured role from step 5. Omit `trail reviewer` when it follows workers. Overwrite the whole file.
 
 ## Paths
 

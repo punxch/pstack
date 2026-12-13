@@ -62,16 +62,24 @@ At the end of the run, before handing back, check the log told the truth. Read t
 
 Correct the log, not the story. The audit never edits or removes a row, even an invented one. When a row records neither a real decision nor a real action, or its claim or evidence is wrong, add a row that supersedes it with what actually happened and a pointer that resolves. This audit does not check rows outside this run's stretches. If this run's own work shows one of them is wrong, supersede it like any wrong call.
 
-## Cross-model review of the trail
+## Independent review of the trail
 
-Before handing back, spawn a subagent on another vendor's model than the one that did the work. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky. Pick each subagent's reasoning level for the job, per the Subagents section of the **poteto-mode** skill.
+Before handing back, spawn one fresh, read-only subagent to review the trail. The reviewer can use the same model and vendor as the author. Give it the goal, the trail and the active run's transcript paths. Keep the author's private context out of the kickoff. In Codex set `fork_turns="none"`.
+
+Use the user's explicit reviewer for this task first. Otherwise read `trail reviewer` from the [pstack settings file](../setup-pstack/SKILL.md). Only when the line is absent, inherit `swarm workers` and its effort (default `claude-opus-5-5-high-fast` before harness mapping). For `auto` or `inherit-parent`, omit `model` and use a general-purpose agent. Never choose a substitute from an Arena pool or the available-model list.
+
+For a saved Codex choice, run `python3 <skill-dir>/scripts/reviewer.py <available-model-ids...>` with the IDs reported by the subagent tool as separate arguments. Use the returned JSON fields in `spawn_agent`. The [helper](scripts/reviewer.py) reads `~/.agents/pstack-models.md` and never launches an agent. If Python or the model list is unavailable, apply the same rules directly. Keep the ID intact. For a real ID use the selected role's `# trail reviewer:` or `# swarm workers:` effort, defaulting to `high`, `medium` or `low` for a large, medium or small budget respectively. Omit both model and effort for aliases.
+
+If resolution fails, the tool rejects the choice or the harness cannot provide an independent reviewer, report the reason. Never substitute another model or count your own audit as the independent review.
+
+Have the reviewer read the trail and transcript and flag risks without redoing the work.
 
 - Decisions logged with weak or absent evidence.
 - Verification steps skipped or claimed without proof in the transcript.
 - Choices that look risky in hindsight (premature, scope-creeping, papering over a symptom).
 - Gaps the user would otherwise miss on a casual skim.
 
-Every reply for a run that produced a trail ends with an "Attention" section. Lead with the reviewer's model on its own line (`reviewed by <model>`), then list each flag pointing to specific rows or moments. "No flags" is a valid value. The model name is not.
+End the reply with an "Attention" section. After a completed review, write `reviewed by <model>` with the actual model ID on its own line. If the harness hides an inherited ID, state that it was inherited and the ID is unknown. Cite the row or moment for each flag, or write "No flags". If no independent review completed, give the reason under "Attention". Credit only a completed independent review.
 
 ## Reviewing the trail
 
